@@ -94,7 +94,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .04em;
 }
 
-.header-right { display: flex; align-items: center; gap: 18px; }
+.header-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 
 .header-tag {
   color: var(--text-2);
@@ -102,7 +102,8 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .08em;
 }
 
-.lang-switch {
+.lang-switch,
+.product-switch {
   display: inline-flex;
   padding: 4px;
   gap: 2px;
@@ -111,6 +112,7 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--line);
 }
 
+.product-switch button,
 .lang-switch button {
   appearance: none;
   border: 0;
@@ -125,12 +127,21 @@ a { color: inherit; text-decoration: none; }
   transition: background .2s, color .2s, box-shadow .2s;
 }
 
+.product-switch button:hover,
 .lang-switch button:hover { color: var(--text); }
 
 .lang-switch button[aria-pressed="true"] {
   background: var(--card);
   color: var(--text);
   box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+/* 当前产品用主题色高亮，切换产品时整站换色 */
+.product-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 12px var(--accent-shadow, rgba(0, 0, 0, .18));
+  font-weight: 600;
 }
 
 /* Hero */
@@ -406,13 +417,15 @@ a { color: inherit; text-decoration: none; }
   .feature-grid { grid-template-columns: 1fr; gap: 28px; }
   .section { padding: 68px 0; }
   .policy-grid { grid-template-columns: 1fr; }
+  .header-inner { padding: 12px 0; gap: 12px; }
+  .header-right { width: 100%; }
 }
 
 @media (max-width: 560px) {
   .wrap, .narrow { width: min(100% - 32px, 1040px); }
   .header-inner { min-height: 64px; }
   .header-tag { display: none; }
-  .lang-switch button { padding: 7px 10px; font-size: 12px; }
+  .lang-switch button, .product-switch button { padding: 7px 10px; font-size: 12px; }
   .hero h1 { font-size: 34px; }
   .lede { font-size: 15px; }
   .faq-item summary { padding: 17px 48px 17px 18px; }

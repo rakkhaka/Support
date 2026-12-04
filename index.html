@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lifememo / 日迹 技术支持与隐私说明。">
-  <title data-i18n="pageTitle">日迹 · 技术支持</title>
+  <meta name="description" content="技术支持与隐私说明。">
+  <title>技术支持</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -12,11 +12,12 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="top">
-        <span class="brand-mark" data-i18n="brandMark">日</span>
-        <span class="brand-name" data-i18n="brand">日迹</span>
+        <span class="brand-mark"></span>
+        <span class="brand-name"></span>
       </a>
       <div class="header-right">
-        <span class="header-tag" data-i18n="navSupport">技术支持</span>
+        <span class="header-tag" id="header-tag"></span>
+        <div class="product-switch" id="product-switch" role="group" aria-label="Product"></div>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" data-lang="zh-Hans" aria-pressed="true">简体</button>
           <button type="button" data-lang="zh-Hant" aria-pressed="false">繁體</button>
@@ -30,95 +31,56 @@
     <section class="hero">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="kicker" data-i18n="heroKicker">关于日迹</p>
-          <h1 data-i18n="heroTitle">把每天的小事，稳稳记下来。</h1>
-          <p class="lede" data-i18n="heroDesc">喝水、吃饭、便便、运动、用药、身体指标，六类记录一触即达。这里整理了最常见的问题，以及我们如何处理你的数据。</p>
-          <p class="version" data-i18n="version">适用 iOS 17 及以上 · 版本 0.15</p>
+          <p class="kicker" data-i18n="heroKicker"></p>
+          <h1 data-i18n="heroTitle"></h1>
+          <p class="lede" data-i18n="heroDesc"></p>
+          <p class="version" data-i18n="version"></p>
           <div class="actions">
-            <a class="btn btn-primary" href="#faq" data-i18n="ctaFaq">常见问题</a>
-            <a class="btn btn-ghost" href="#contact" data-i18n="ctaContact">联系我们</a>
+            <a class="btn btn-primary" href="#faq" data-i18n="ctaFaq"></a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="ctaContact"></a>
           </div>
         </div>
-        <div class="hero-card" aria-hidden="true">
-          <div class="mini-row"><span class="dot dot-water"></span><span data-i18n="miniWater">喝水</span><strong>750 ml</strong></div>
-          <div class="mini-row"><span class="dot dot-move"></span><span data-i18n="miniMove">运动</span><strong>30 min</strong></div>
-          <div class="mini-row"><span class="dot dot-poop"></span><span data-i18n="miniPoop">便便</span><strong>2</strong></div>
-          <div class="mini-row"><span class="dot dot-vitals"></span><span data-i18n="miniVitals">身体指标</span><strong>61.5 kg</strong></div>
-          <div class="mini-foot" data-i18n="miniFoot">今天记得不错</div>
-        </div>
+        <div class="hero-card" id="hero-card" aria-hidden="true"></div>
       </div>
     </section>
 
     <section class="features">
-      <div class="wrap feature-grid">
-        <article class="feature">
-          <span class="feature-index">01</span>
-          <h2 data-i18n="feature1Title">随手就记</h2>
-          <p data-i18n="feature1Desc">首页六大类，点一下打开面板。常用量、自定义食物与药品都在手边。</p>
-        </article>
-        <article class="feature">
-          <span class="feature-index">02</span>
-          <h2 data-i18n="feature2Title">趋势看得见</h2>
-          <p data-i18n="feature2Desc">近 7 天、30 天、12 周自由切换，概览、曲线、分布和打卡日历一起看。</p>
-        </article>
-        <article class="feature">
-          <span class="feature-index">03</span>
-          <h2 data-i18n="feature3Title">数据在你手里</h2>
-          <p data-i18n="feature3Desc">默认只存本机；登录 iCloud 后同步到你自己的私人数据库，开发者看不到。</p>
-        </article>
-      </div>
+      <div class="wrap feature-grid" id="feature-grid"></div>
     </section>
 
     <section id="faq" class="section">
       <div class="wrap narrow">
-        <p class="section-kicker" data-i18n="faqKicker">FAQ</p>
-        <h2 class="section-title" data-i18n="faqTitle">常见问题</h2>
-        <p class="section-desc" data-i18n="faqDesc">点开你想了解的问题。</p>
+        <p class="section-kicker" data-i18n="faqKicker"></p>
+        <h2 class="section-title" data-i18n="faqTitle"></h2>
+        <p class="section-desc" data-i18n="faqDesc"></p>
         <div id="faq-list" class="faq-list"></div>
       </div>
     </section>
 
     <section id="privacy" class="section section-alt">
       <div class="wrap narrow">
-        <p class="section-kicker" data-i18n="privacyKicker">PRIVACY</p>
-        <h2 class="section-title" data-i18n="privacyTitle">隐私与数据</h2>
-        <p class="section-desc" data-i18n="privacyDesc">本页同时作为日迹的隐私政策。我们尽量用大白话写清楚。</p>
-        <div class="policy-grid">
-          <article class="policy">
-            <h3 data-i18n="policy1Title">我们收集什么</h3>
-            <p data-i18n="policy1Body">不收集你的个人信息，也不要求注册账号。你记下的内容只存在这台设备的 App 私有目录；如果你登录 iCloud，则同步到你自己账户下的私人数据库。开发者没有服务器，也读不到这些内容。</p>
-          </article>
-          <article class="policy">
-            <h3 data-i18n="policy2Title">健康数据</h3>
-            <p data-i18n="policy2Body">日迹不会读取健康 App 里的任何历史数据。开启健康同步后，只会把饮水、运动、体重、心率、血糖和血压写入健康 App，每一项都能在系统设置里单独关闭。</p>
-          </article>
-          <article class="policy">
-            <h3 data-i18n="policy3Title">第三方与跟踪</h3>
-            <p data-i18n="policy3Body">没有广告 SDK，没有第三方统计 SDK，不读取通讯录、位置或相册，也不会拿你的数据做画像或推荐。通知、iCloud 和健康同步都由你自己决定开不开。</p>
-          </article>
-          <article class="policy">
-            <h3 data-i18n="policy4Title">删除数据</h3>
-            <p data-i18n="policy4Body">删除单条记录可在时间线里操作；卸载 App 会移除本机数据。iCloud 私人数据库里的内容可以在系统设置的 iCloud 存储管理中处理。需要协助时请通过下方邮箱联系我们。</p>
-          </article>
-        </div>
+        <p class="section-kicker" data-i18n="privacyKicker"></p>
+        <h2 class="section-title" data-i18n="privacyTitle"></h2>
+        <p class="section-desc" data-i18n="privacyDesc"></p>
+        <div class="policy-grid" id="policy-grid"></div>
       </div>
     </section>
 
     <section id="contact" class="section contact">
       <div class="wrap narrow contact-card">
-        <p class="section-kicker" data-i18n="contactKicker">CONTACT</p>
-        <h2 class="section-title" data-i18n="contactTitle">还需要帮忙？</h2>
-        <p class="section-desc" data-i18n="contactDesc">把问题发给我们，附上机型、iOS 版本和 App 版本，描述得越具体越好。请不要附带不想外传的隐私内容。</p>
-        <a id="contact-email" class="btn btn-primary mail" href="mailto:support@yakkha.net">support@yakkha.net</a>
-        <p class="contact-note" data-i18n="contactNote">这是技术支持与隐私政策页面。</p>
+        <p class="section-kicker" data-i18n="contactKicker"></p>
+        <h2 class="section-title" data-i18n="contactTitle"></h2>
+        <p class="section-desc" data-i18n="contactDesc"></p>
+        <a id="contact-email" class="btn btn-primary mail" href="mailto:support@yakkha.net"></a>
+        <p class="contact-note" data-i18n="contactNote"></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span data-i18n="footerLeft">日迹 · 把小事记下来</span>
-      <span data-i18n="footerRight">Microsoft Fluent Emoji 图标依据 MIT 许可使用</span>
+      <span id="footer-left"></span>
+      <span id="footer-right"></span>
     </div>
   </footer>
 </body>
